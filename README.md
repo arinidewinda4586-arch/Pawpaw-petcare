@@ -73,6 +73,11 @@ Pawpaw-petcare/
 ├── .gitignore                         # Mengabaikan bin/, bin-test/, uploads/, .vscode/, docs/, *.class
 ├── database/
 │   └── pet_care.sql                   # Skema lengkap 10 tabel pet_care + data seed awal
+├── diagrams/
+│   ├── PawPaw-PetCare-Class-Diagram.drawio    # Sumber 3-halaman UML 2.5 (diagrams.net)
+│   ├── 01-Class-Diagram-Overview-64-Kelas.png # Ekspor Halaman 1: Overview 10 paket & 64 kelas utama
+│   ├── 02-Class-Diagram-Core-OOP.png          # Ekspor Halaman 2: Core OOP (Model-DAO-Service)
+│   └── 03-Class-Diagram-GUI-Swing.png         # Ekspor Halaman 3: GUI Swing Layer & dialog modal
 ├── lib/
 │   ├── README.txt                     # Keterangan dependensi JAR (lihat catatan bagian 2.4)
 │   ├── jbcrypt-0.4.jar                # Pustaka hash & verifikasi BCrypt
@@ -153,6 +158,25 @@ Skrip `database/pet_care.sql` membuat database `pet_care` (engine **InnoDB**, ka
 **Catatan Integritas Relasi:**
 - Produk yang sudah tercatat pada `order_detail` dan layanan kesehatan yang sudah memiliki riwayat pada `health_booking` dilindungi dari penghapusan sembarangan di lapisan service dan database (*foreign key guard*).
 - Jika hewan peliharaan (`pet`) dihapus oleh pemiliknya, riwayat `health_booking` terkait tetap aman tersimpan karena kolom `pet_id` menggunakan `ON DELETE SET NULL` serta menyimpan salinan nama dan jenis hewan (`pet_name`, `pet_species`).
+
+### 2.6 Class Diagram Terakhir (diagrams.net)
+
+Dokumentasi UML 2.5 terbaru untuk seluruh arsitektur **PawPaw Pet Care** (**10 paket**, **64 kelas utama**, dan **73 kelas *nested*** — total **137 kelas/tipe Java 25** terkompilasi) tersedia dalam berkas sumber editable [`diagrams/PawPaw-PetCare-Class-Diagram.drawio`](diagrams/PawPaw-PetCare-Class-Diagram.drawio) beserta 3 halaman ekspor PNG beresolusi penuh berikut:
+
+1. **Halaman 1 — Overview Sistem (10 Paket, 64 Kelas Utama)**  
+   Menampilkan peta arsitektur menyeluruh pada **10 paket** (`pawpaw`, `pawpaw.config`, `pawpaw.model`, `pawpaw.dao`, `pawpaw.service`, `pawpaw.util`, `pawpaw.gui.auth`, `pawpaw.gui.common`, `pawpaw.gui.user`, `pawpaw.gui.admin`) dengan **80 kotak kelas UML** (seluruh **64 kelas utama** + **16 kelas *nested* kunci** dari total **73 kelas *nested*** pada basis kode) serta alur ketergantungan berlapis `Entry → GUI → Service → DAO → Model`.
+
+   ![Class Diagram — Overview 64 Kelas](diagrams/01-Class-Diagram-Overview-64-Kelas.png)
+
+2. **Halaman 2 — Core OOP (`Entry`, `Config`, `Service`, `DAO`, `Model`, `Util`)**  
+   Menampilkan **49 kotak kelas UML** (**37 kelas utama** non-GUI + **12 tipe *nested*** seperti `DatabaseConfig.SqlWork<T>`, `StatementBinder`, `ProfileSummary`, `ActivityItem`, `DashboardOverview`, `Theme.Admin`, dan `VectorIcons.Kind`) lengkap dengan daftar *field*, konstruktor, metode publik/protected, kardinalitas relasi, dan alur transaksi atomik JDBC (`DatabaseConfig.inTransaction`).
+
+   ![Class Diagram — Core OOP](diagrams/02-Class-Diagram-Core-OOP.png)
+
+3. **Halaman 3 — GUI Swing Layer (`gui.auth`, `gui.common`, `gui.user`, `gui.admin`)**  
+   Menampilkan **57 kotak kelas UML** yang mencakup seluruh **27 kelas utama GUI Swing** dan **13 kelas *nested* kunci** (termasuk `AuthPanel.MascotView`, `AuthPanel.FlipCardPanel`, `AuthPanel.RememberStore`, `PetFormDialog`, `ProductFormDialog`, `AnimalFormDialog`, `ServiceFormDialog`, serta komponen kartu dan *table renderer*), pewarisan dari **5 kelas dasar `javax.swing`**, serta keterkaitan ke `Service`, `SessionState`, dan `pawpaw.util` tanpa impor `java.sql.*`.
+
+   ![Class Diagram — GUI Swing Layer](diagrams/03-Class-Diagram-GUI-Swing.png)
 
 ---
 
